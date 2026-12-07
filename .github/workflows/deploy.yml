@@ -96,6 +96,7 @@ jobs:
       ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
       DRIVER_PASSWORD: ${{ secrets.DRIVER_PASSWORD }}
       POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+      PUBLIC_URL: ${{ secrets.PUBLIC_URL }}
       IMAGE: ${{ needs.build.outputs.image }}:${{ github.sha }}
     steps:
       - name: Check the deploy secrets exist
@@ -137,9 +138,10 @@ jobs:
         run: |
           ssh target 'mkdir -p ~/spice-smash'
           scp docker-compose.yml target:spice-smash/docker-compose.yml
+          scp Caddyfile target:spice-smash/Caddyfile
           # Secrets are sent over stdin so they never appear in a command line or the log.
-          printf 'ADMIN_PASSWORD=%s\nPOSTGRES_PASSWORD=%s\nAPP_IMAGE=%s\n' \
-            "$ADMIN_PASSWORD" "$POSTGRES_PASSWORD" "$IMAGE" \
+          printf 'ADMIN_PASSWORD=%s\nPOSTGRES_PASSWORD=%s\nAPP_IMAGE=%s\nPUBLIC_URL=%s\n' \
+            "$ADMIN_PASSWORD" "$POSTGRES_PASSWORD" "$IMAGE" "${PUBLIC_URL:-https://spice-smash.com}" \
             | ssh target 'umask 077 && cat > ~/spice-smash/.env'
           printf '%s\n' "DRIVER_PASSWORD=$DRIVER_PASSWORD" | ssh target 'umask 077 && cat >> ~/spice-smash/.env'
 

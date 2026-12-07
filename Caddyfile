@@ -1,0 +1,38 @@
+# Spice Smash on your own domain, with automatic HTTPS (free certificates).
+#
+# Caddy gets and renews the TLS certificate by itself as soon as the DNS records
+# for spice-smash.com point at this server. Nothing else to install or renew.
+#
+# Change the domain in both blocks if you ever use a different name.
+
+spice-smash.com {
+	encode zstd gzip
+
+	# Basic security headers.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The Node app listens on 3000 inside the Docker network.
+	reverse_proxy app:3000
+}
+
+# Send the "www" version to the main address so there is one canonical site.
+www.spice-smash.com {
+	redir https://spice-smash.com{uri} permanent
+}
+
+# TEMPORARY: the site is also reachable by the server's IP over plain HTTP,
+# so it can be tested before the domain is registered and pointed here.
+# Remove this block once https://spice-smash.com works.
+#
+# Do NOT take real orders over this address: without HTTPS, customer passwords
+# and the kitchen password travel unencrypted.
+:80 {
+	encode zstd gzip
+	reverse_proxy app:3000
+}

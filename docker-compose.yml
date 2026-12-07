@@ -1,10 +1,13 @@
-# Spice Smash: the app plus its Postgres database, both in Docker.
+# Spice Smash: the app, its Postgres database and Caddy (automatic HTTPS), in Docker.
 #
 #   First time:  copy .env.example to .env, edit the two passwords, then
 #                docker compose up --build
-#   Then open:   http://localhost:3000   (kitchen screen: /admin.html)
+#   Then open:   https://spice-smash.com   (kitchen screen: /admin.html)
+#   On this PC:  http://localhost:3000
 #
-# Orders are stored in the "db-data" volume, so they survive restarts and updates.
+# Caddy gets the HTTPS certificate automatically once the domain's DNS records
+# point at this server. Orders are stored in the "db-data" volume, so they
+# survive restarts and updates.
 
 services:
   db:
@@ -38,14 +41,34 @@ services:
       DRIVER_PASSWORD: ${DRIVER_PASSWORD:?Set DRIVER_PASSWORD in your .env file}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
-      PUBLIC_URL: ${PUBLIC_URL:-}
+      PUBLIC_URL: ${PUBLIC_URL:-https://spice-smash.com}
       PGHOST: db
       PGPORT: "5432"
       PGUSER: spicesmash
       PGDATABASE: spicesmash
       PGPASSWORD: ${POSTGRES_PASSWORD}
+    # Only reachable from this machine (for debugging). The public reaches the
+    # app through Caddy on 80/443, never directly on 3000.
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+
+  caddy:
+    # Free, automatic HTTPS in front of the app: gets and renews the certificate
+    # for spice-smash.com by itself. See Caddyfile.
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
 
 volumes:
   db-data:
+  caddy-data:
+  caddy-config:

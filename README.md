@@ -101,7 +101,7 @@ On a fresh Ubuntu/Debian server (as a user that can run Docker):
    ssh-keygen -t ed25519 -f deploy_key -N ""
    ```
    Add the contents of `deploy_key.pub` to `~/.ssh/authorized_keys` on the server.
-3. Open port 3000 (or 80/443 if you add HTTPS) in the server's firewall.
+3. Open ports **80** and **443** in the server's firewall. Caddy needs them to get the HTTPS certificate and serve the site.
 
 ### Add the secrets on GitHub
 
@@ -113,32 +113,42 @@ Repository → **Settings** → **Secrets and variables** → **Actions** → **
 | `DEPLOY_USER` | The SSH user on the server |
 | `DEPLOY_SSH_KEY` | The full contents of the private file `deploy_key` |
 | `DEPLOY_PORT` | Optional. Only if SSH is not on port 22 |
-| `ADMIN_PASSWORD` | Kitchen screen password (choose a strong one) |
-| `DRIVER_PASSWORD` | Separate driver page password (choose a strong one) |
+| `ADMIN_PASSWORD` | Kitchen screen password (12+ characters) |
+| `DRIVER_PASSWORD` | Separate driver page password (12+ characters) |
 | `POSTGRES_PASSWORD` | Database password (letters and numbers) |
+| `PUBLIC_URL` | Optional. `https://spice-smash.com` (this is the default) |
 
-Then push to `main` (or open the **Actions** tab → *Test, build and deploy* → **Run workflow**). When it turns green, open `http://YOUR-SERVER:3000`.
+Then push to `main` (or open the **Actions** tab → *Test, build and deploy* → **Run workflow**). When it turns green, open `https://spice-smash.com` (see *Your own domain* below).
 
 Notes:
 - `POSTGRES_PASSWORD` is only used the first time the database is created. If you change it later, also run `docker compose down -v` on the server (this erases orders), or change the password inside Postgres.
 - The first deploy may leave the package private. That is fine, because the server logs in with the workflow's token to pull it.
-- **Use HTTPS before real customers use it.** Plain `http://` sends the kitchen password unencrypted. Put a reverse proxy such as Caddy or Cloudflare in front of port 3000 and use a domain name.
+- **HTTPS is included.** `docker-compose.yml` runs [Caddy](https://caddyserver.com) in front of the app, so once the domain points at the server you get `https://spice-smash.com` with a free certificate that renews itself. Port 3000 is no longer public; it is only reachable from the server itself.
 - Back up the database now and then: `docker compose exec -T db pg_dump -U spicesmash spicesmash > backup.sql`
 
 ### Install it as a phone app
 
 Open the address on a phone. Android (Chrome): menu → *Install app*. iPhone (Safari): Share → *Add to Home Screen*. (Browsers only offer installation on `https://` addresses or `localhost`, so this works fully once HTTPS is set up.)
 
-### Fastest way to a public link (no server needed)
+### Your own domain: spice-smash.com
 
-[`render.yaml`](render.yaml) sets up the app **and** a Postgres database on [Render](https://render.com):
+Customers reach the site at **https://spice-smash.com**. There is no Render or other hosting service in the middle — the site runs on your server.
 
-1. Sign in at render.com with GitHub (as the account that owns this repo) and allow access to this repository.
-2. **New +** → **Blueprint** → choose this repository.
-3. Enter an `ADMIN_PASSWORD` (the kitchen screen password) and a separate `DRIVER_PASSWORD`, then click **Apply**.
-4. After a few minutes you get a link like `https://spice-smash.onrender.com`. Customers order there; you watch orders arrive at `/admin.html` on the same link.
+1. **Buy the domain.** `spice-smash.com` has to be registered first (any registrar works: Cloudflare Registrar, Namecheap, Porkbun...).
+2. **Point it at the server.** In the registrar's DNS page, delete any existing records for `@` and `www`, then add:
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `YOUR-SERVER-IP` |
+   | A | `www` | `YOUR-SERVER-IP` |
+3. **Start the site** on the server (the GitHub workflow does this automatically once the deploy secrets are set):
+   ```
+   cd ~/spice-smash && docker compose up -d --build
+   ```
+4. Wait a minute or two for DNS to spread and Caddy to fetch the certificate, then open **https://spice-smash.com**.
 
-Free-plan limits (see Render's [free tier page](https://render.com/docs/free)): the app sleeps after 15 minutes without visitors and takes about a minute to wake; the free database expires after 30 days and has no backups. Good for a demo or trial. For a real restaurant, use the Docker route above or a paid plan.
+Caddy proves the domain is yours and installs the certificate by itself, and renews it forever. The app is not reachable on port 3000 from the internet — only through Caddy on 80/443.
+
+**Before the domain exists** you can still test on `http://YOUR-SERVER-IP` — the `Caddyfile` has a temporary block for that. It is **plain HTTP**, so customer passwords and the kitchen password are not encrypted. Use it only for a quick check and remove that block once the real domain works.
 
 ## Admin screen
 
@@ -159,10 +169,10 @@ Cards are handled by [Stripe](https://stripe.com), which holds the money safely 
    - URL: `https://YOUR-SITE/api/stripe/webhook`
    - Events: `checkout.session.completed` and `checkout.session.expired`
    - Copy the **Signing secret** (starts with `whsec_`).
-4. Give the app three settings (on Render: your service → *Environment*; with Docker: the `.env` file):
+4. Give the app three settings in the `.env` file on the server:
    - `STRIPE_SECRET_KEY` = the secret key
    - `STRIPE_WEBHOOK_SECRET` = the signing secret
-   - `PUBLIC_URL` = your site address, for example `https://indianfood.onrender.com`
+   - `PUBLIC_URL` = your site address, `https://spice-smash.com`
 5. Restart the app. Try it first with the `sk_test_` key and Stripe's test card `4242 4242 4242 4242` (any future date, any CVC). When it works, swap in the `sk_live_` key and the live webhook.
 
 How it works: the customer chooses **Card**, is sent to Stripe's secure payment page, pays, and returns to the tracker, which shows **Paid online ✓**. The kitchen only sees a card order after Stripe confirms the payment, and the amount is checked against the server-side total. If the customer closes the payment page, no order reaches the kitchen. Bizum and cash stay as "pay at pickup or delivery" (Stripe does not offer Bizum).
@@ -200,7 +210,8 @@ db.js              Order storage: Postgres (Docker) or a JSON file fallback
 data/menu.json     Brand, menu and pricing (edit this)
 public/img/        Menu photos
 Dockerfile         Builds the app image
-docker-compose.yml App + Postgres database (with a saved volume)
+docker-compose.yml App + Postgres database + Caddy (with saved volumes)
+Caddyfile          Automatic HTTPS for spice-smash.com (used by docker-compose)
 .env.example       Copy to .env and set your passwords
 .github/workflows/deploy.yml   Test, build image, deploy from GitHub
 test/              Automated tests (npm test); fixtures/ holds a sample menu used by the API tests
@@ -210,7 +221,7 @@ public/admin.html  Kitchen screen
 public/admin.js    Kitchen logic
 public/styles.css  Styling
 public/sw.js, manifest.webmanifest, *.png   Make it installable as a phone app
-render.yaml        Optional quick-demo hosting config for Render
+render.yaml        Legacy quick-demo config for Render (not used; kept for reference)
 ```
 
 ## API

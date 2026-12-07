@@ -224,6 +224,12 @@ function verifyStripeSignature(raw, header, secret, now = Date.now()) {
 }
 
 const app = express();
+
+// Behind the Caddy reverse proxy (docker-compose.yml), trust one hop so req.ip
+// is the real customer address and req.protocol is https. Without this every
+// visitor shares the proxy's IP, so one person's failed logins would lock out
+// everybody.
+app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
 // Express 4 does not catch errors from async handlers, so wrap them.
