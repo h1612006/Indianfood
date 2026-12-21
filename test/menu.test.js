@@ -47,8 +47,21 @@ test("every category has at least one item", () => {
   }
 });
 
-test("every real menu item offers exactly the three approved spice levels", () => {
-  for (const item of menu.items) assert.deepEqual(item.spiceLevels, ["Mid", "High", "Super High"], item.id);
+test("every savoury menu item offers exactly the three approved spice levels (sweets have none)", () => {
+  for (const item of menu.items) {
+    if (item.category === "sweets") assert.equal(item.spiceLevels, undefined, item.id);
+    else assert.deepEqual(item.spiceLevels, ["Mid", "High", "Super High"], item.id);
+  }
+});
+
+test("the new menu has 66 dishes with a photo each, and minimum orders are whole numbers", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  assert.equal(menu.items.length, 66);
+  for (const item of menu.items) {
+    assert.ok(fs.existsSync(path.join(__dirname, "..", "public", item.image)), item.id + ": missing photo");
+    if (item.minQty !== undefined) assert.ok(Number.isInteger(item.minQty) && item.minQty > 1, item.id);
+  }
 });
 
 test("menu exposes cash card and Bizum payment choices", () => {

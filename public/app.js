@@ -36,8 +36,10 @@ document.addEventListener(
 );
 
 // "€8.00 · 20 pieces"
+const minQ = (item) => Math.max(1, Number(item && item.minQty) || 1);
+
 function priceHtml(item) {
-  return `<span class="price">${money(item.price)}${item.unit ? `<small class="unit"> · ${esc(item.unit)}</small>` : ""}</span>`;
+  return `<span class="price">${money(item.price)}${item.unit ? `<small class="unit"> · ${esc(item.unit)}</small>` : ""}${minQ(item) > 1 ? `<small class="unit"> · min ${minQ(item)}</small>` : ""}</span>`;
 }
 
 function store(key, value) {
@@ -372,7 +374,7 @@ function openItem(id) {
   const item = itemsById.get(id);
   if (!isAvailable(item)) { toast("Out of stock"); return; }
   const sizes = sizeList(item);
-  draft = { item, size: sizes ? sizes[0].id : null, spice: item.spiceLevels ? item.spiceLevels[0] : null, addons: new Set(), removed: new Set(), qty: 1 };
+  draft = { item, size: sizes ? sizes[0].id : null, spice: item.spiceLevels ? item.spiceLevels[0] : null, addons: new Set(), removed: new Set(), qty: minQ(item) };
   renderItem();
   openOverlay("#itemOverlay");
 }
@@ -458,7 +460,7 @@ function renderItem() {
   );
   $$("[data-qty]", body).forEach((b) =>
     b.addEventListener("click", () => {
-      draft.qty = Math.min(MAX_QTY, Math.max(1, draft.qty + Number(b.dataset.qty)));
+      draft.qty = Math.min(MAX_QTY, Math.max(minQ(draft.item), draft.qty + Number(b.dataset.qty)));
       renderItem();
     })
   );
@@ -507,6 +509,7 @@ function lineMeta(l) {
 }
 
 function renderCartBits() {
+  cart.forEach((l) => { const it = itemsById.get(l.itemId); if (it && l.qty < minQ(it)) l.qty = minQ(it); });
   const t = cartTotals();
   $("#cartBadge").textContent = cartCount();
   $("#cartTotalTop").textContent = money(t.subtotal);
@@ -593,7 +596,7 @@ function wireCart() {
     if (!line) return;
     if (btn.dataset.act === "inc") line.qty = Math.min(MAX_QTY, line.qty + 1);
     if (btn.dataset.act === "dec") line.qty -= 1;
-    if (btn.dataset.act === "del" || line.qty < 1) cart = cart.filter((l) => l.key !== key);
+    if (btn.dataset.act === "del" || line.qty < minQ(itemsById.get(line.itemId))) cart = cart.filter((l) => l.key !== key);
     saveCart();
     renderCartBits();
   });

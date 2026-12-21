@@ -524,6 +524,19 @@
       ],
       "removals": [],
       "addons": []
+    },
+    {
+      "id": "bulk-snack",
+      "category": "desserts",
+      "name": "Bulk Snack",
+      "description": "Dense, creamy pistachio and cardamom kulfi in a crisp waffle cone.",
+      "price": 3.2,
+      "emoji": "🍦",
+      "calories": 300,
+      "tags": [
+        "veg"
+      ],
+      "minQty": 10
     }
   ],
   "cardPaymentDemo": true
