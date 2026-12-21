@@ -26,6 +26,11 @@
       "id": "dry",
       "name": "Dry snacks to take home",
       "emoji": "🥜"
+    },
+    {
+      "id": "sweets",
+      "name": "Sweets & desserts",
+      "emoji": "🍬"
     }
   ],
   "sizes": {},
@@ -34,11 +39,11 @@
       "id": "suji-dhokla",
       "category": "street",
       "name": "Suji Dhokla",
-      "description": "Soft steamed semolina cakes, served with green chutney.",
-      "price": 8,
+      "description": "Soft steamed semolina cakes with green chutney.",
+      "price": 5,
       "emoji": "🟨",
       "image": "/img/suji-dhokla.jpg",
-      "unit": "20 pieces",
+      "unit": "per plate",
       "spiceLevels": [
         "Mid",
         "High",
@@ -52,8 +57,8 @@
       "id": "vada-pav",
       "category": "street",
       "name": "Vada Pav",
-      "description": "Spiced potato fritter in a soft bun with chutney.",
-      "price": 3,
+      "description": "Mumbai-style potato fritter in a soft pav bun with chutneys.",
+      "price": 2,
       "emoji": "🍔",
       "image": "/img/vada-pav.jpg",
       "unit": "per piece",
@@ -70,11 +75,11 @@
       "id": "kandvi",
       "category": "street",
       "name": "Kandvi",
-      "description": "Soft rolled gram-flour bites topped with coriander and coconut.",
-      "price": 8,
+      "description": "Delicate rolled gram-flour rolls with coconut and coriander.",
+      "price": 6,
       "emoji": "🌀",
       "image": "/img/kandvi.jpg",
-      "unit": "24 pieces",
+      "unit": "25 pieces",
       "spiceLevels": [
         "Mid",
         "High",
@@ -88,10 +93,11 @@
       "id": "pav-bhaji",
       "category": "street",
       "name": "Pav Bhaji",
-      "description": "Spiced vegetable curry served with buttered bread rolls (pav).",
-      "price": 5,
+      "description": "Buttery spiced vegetable mash served with toasted pav.",
+      "price": 8,
       "emoji": "🍞",
       "image": "/img/pav-bhaji.jpg",
+      "unit": "per plate",
       "spiceLevels": [
         "Mid",
         "High",
@@ -105,26 +111,30 @@
       "id": "pani-puri",
       "category": "street",
       "name": "Pani Puri",
-      "description": "Crisp hollow puris with a spiced filling and flavoured water for dipping.",
-      "price": 8,
-      "emoji": "🫧",
+      "description": "Crisp puris with spicy mint water, chickpeas and potato.",
+      "price": 7,
+      "emoji": "🫓",
       "image": "/img/pani-puri.jpg",
-      "unit": "pack of 30 puri",
+      "unit": "per pack",
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "dabeli",
       "category": "street",
       "name": "Dabeli",
-      "description": "Sweet-and-spicy potato filling in a bun, topped with sev, peanuts and pomegranate.",
-      "price": 4,
+      "description": "Spiced potato in a soft bun with peanuts, pomegranate and sev.",
+      "price": 2.5,
       "emoji": "🍔",
       "image": "/img/dabeli.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
@@ -136,11 +146,102 @@
       ]
     },
     {
+      "id": "papadi-chat",
+      "category": "street",
+      "name": "Papadi Chat",
+      "description": "Crisp papdi topped with chickpeas, yoghurt, chutneys and sev.",
+      "price": 12,
+      "emoji": "🥗",
+      "image": "/img/papadi-chat.jpg",
+      "unit": "per plate",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "idli-sambar",
+      "category": "street",
+      "name": "Idli Sambar",
+      "description": "Soft steamed rice cakes with hot sambar.",
+      "price": 9,
+      "emoji": "🍚",
+      "image": "/img/idli-sambar.jpg",
+      "unit": "8 pieces",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "ragda-petis",
+      "category": "street",
+      "name": "Ragda Petis",
+      "description": "Warm white-pea curry with potato patties, onion and sev.",
+      "price": 8,
+      "emoji": "🍲",
+      "image": "/img/ragda-petis.jpg",
+      "unit": "per box",
+      "minQty": 2,
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "chole-bhature",
+      "category": "street",
+      "name": "Chole Bhature",
+      "description": "Spiced chickpea curry with fluffy fried bhature.",
+      "price": 8,
+      "emoji": "🍛",
+      "image": "/img/chole-bhature.jpg",
+      "unit": "per pack",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "poha",
+      "category": "street",
+      "name": "Poha",
+      "description": "Flattened rice cooked with turmeric, peanuts, raisins and lime.",
+      "price": 10,
+      "emoji": "🍚",
+      "image": "/img/poha.jpg",
+      "unit": "per box",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
       "id": "pyaz-kachori",
       "category": "fried",
       "name": "Pyaz Kachori",
-      "description": "Crisp fried pastry with an onion filling, served with green chutney.",
-      "price": 1.3,
+      "description": "Crisp pastry filled with spiced onion.",
+      "price": 1,
       "emoji": "🥟",
       "image": "/img/pyaz-kachori.jpg",
       "unit": "per piece",
@@ -157,11 +258,11 @@
       "id": "veg-kebab",
       "category": "fried",
       "name": "Veg Kebab",
-      "description": "Golden fried vegetable patties, served with chutney.",
-      "price": 1,
-      "emoji": "🍘",
+      "description": "Pan-fried vegetable patties with chutney (0.80 € each).",
+      "price": 8,
+      "emoji": "🍢",
       "image": "/img/veg-kebab.jpg",
-      "unit": "per piece",
+      "unit": "10 pieces",
       "spiceLevels": [
         "Mid",
         "High",
@@ -175,11 +276,12 @@
       "id": "alu-tikki",
       "category": "fried",
       "name": "Alu Tikki",
-      "description": "Golden fried potato patties.",
-      "price": 1,
+      "description": "Golden spiced potato patties.",
+      "price": 0.8,
       "emoji": "🥔",
       "image": "/img/alu-tikki.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
@@ -193,11 +295,12 @@
       "id": "dal-kachori",
       "category": "fried",
       "name": "Dal Kachori",
-      "description": "Crisp fried pastry with a spiced lentil filling.",
-      "price": 1.3,
+      "description": "Flaky pastry filled with spiced lentils.",
+      "price": 1,
       "emoji": "🥟",
       "image": "/img/dal-kachori.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
@@ -211,11 +314,31 @@
       "id": "samosa",
       "category": "fried",
       "name": "Samosa",
-      "description": "Crisp pastry parcel with a spiced potato and pea filling.",
-      "price": 1.3,
+      "description": "Crisp pastry filled with spiced potato and peas.",
+      "price": 1,
       "emoji": "🥟",
       "image": "/img/samosa.jpg",
       "unit": "per piece",
+      "minQty": 10,
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "aloo-puff",
+      "category": "fried",
+      "name": "Aloo Puff",
+      "description": "Flaky puff pastry filled with spiced potato.",
+      "price": 1,
+      "emoji": "🥐",
+      "image": "/img/aloo-puff.jpg",
+      "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
@@ -228,68 +351,139 @@
     {
       "id": "cutlet",
       "category": "fried",
-      "name": "Cutlet",
-      "description": "Crispy crumb-coated cutlets.",
-      "price": 0.9,
+      "name": "Veg Cutlet",
+      "description": "Crumb-coated vegetable cutlets, fried until crisp.",
+      "price": 1,
       "emoji": "🍘",
       "image": "/img/cutlet.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "bread-pakoda",
       "category": "fried",
       "name": "Bread Pakoda",
-      "description": "Filled bread fritters in a crisp gram-flour batter, with green chutney.",
+      "description": "Bread filled with chutney and potato, dipped in gram-flour batter.",
       "price": 1,
-      "emoji": "🥪",
+      "emoji": "🍞",
       "image": "/img/bread-pakoda.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "pakwan",
+      "category": "fried",
+      "name": "Pakwan",
+      "description": "Large crisp, flaky fried flatbread.",
+      "price": 0.7,
+      "emoji": "🫓",
+      "image": "/img/pakwan.jpg",
+      "unit": "per piece",
+      "minQty": 10,
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "sabudana-vada",
+      "category": "fried",
+      "name": "Sabudana Vada",
+      "description": "Crunchy tapioca and peanut fritters.",
+      "price": 0.8,
+      "emoji": "🍘",
+      "image": "/img/sabudana-vada.jpg",
+      "unit": "per piece",
+      "minQty": 10,
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "manchurian",
       "category": "mains",
       "name": "Manchurian",
-      "description": "Fried balls in a tangy Indo-Chinese sauce, topped with spring onion.",
-      "price": 13,
+      "description": "Vegetable balls in a tangy Indo-Chinese gravy.",
+      "price": 10,
       "emoji": "🥘",
       "image": "/img/manchurian.jpg",
-      "unit": "22 pieces",
+      "unit": "22 balls",
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "dry-manchurian",
+      "category": "mains",
+      "name": "Dry Manchurian",
+      "description": "Crisp vegetable balls tossed in a spicy sticky sauce.",
+      "price": 10,
+      "emoji": "🍢",
+      "image": "/img/dry-manchurian.jpg",
+      "unit": "22 balls",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "thepla",
       "category": "mains",
       "name": "Thepla",
-      "description": "Soft spiced flatbread.",
-      "price": 0.8,
+      "description": "Soft Gujarati flatbread with fenugreek and spices.",
+      "price": 0.6,
       "emoji": "🫓",
       "image": "/img/thepla.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "panner-sabji",
       "category": "mains",
       "name": "Panner Sabji",
-      "description": "Soft paneer in a spiced tomato gravy.",
+      "description": "Paneer in a rich, spiced tomato gravy.",
       "price": 8,
       "emoji": "🍛",
       "image": "/img/panner-sabji.jpg",
@@ -307,11 +501,12 @@
       "id": "alu-paratha",
       "category": "mains",
       "name": "Alu Paratha",
-      "description": "Flatbread stuffed with spiced potato, served with chutney.",
+      "description": "Flatbread stuffed with spiced potato, with green chutney.",
       "price": 1,
       "emoji": "🫓",
       "image": "/img/alu-paratha.jpg",
       "unit": "per piece",
+      "minQty": 10,
       "spiceLevels": [
         "Mid",
         "High",
@@ -326,10 +521,11 @@
       "category": "mains",
       "name": "Chowmein",
       "description": "Stir-fried noodles with vegetables.",
-      "price": 4,
+      "price": 5,
       "emoji": "🍜",
       "image": "/img/chowmein.jpg",
       "unit": "per box",
+      "minQty": 2,
       "spiceLevels": [
         "Mid",
         "High",
@@ -343,11 +539,12 @@
       "id": "dal-makhani",
       "category": "mains",
       "name": "Dal Makhani",
-      "description": "Slow-cooked black lentils in a creamy sauce.",
+      "description": "Slow-cooked creamy black lentils.",
       "price": 8,
       "emoji": "🍲",
       "image": "/img/dal-makhani.jpg",
       "unit": "per box",
+      "minQty": 2,
       "spiceLevels": [
         "Mid",
         "High",
@@ -358,14 +555,71 @@
       ]
     },
     {
+      "id": "fried-rice",
+      "category": "mains",
+      "name": "Fried Rice",
+      "description": "Wok-fried rice with fresh vegetables.",
+      "price": 10,
+      "emoji": "🍚",
+      "image": "/img/fried-rice.jpg",
+      "unit": "per box",
+      "minQty": 2,
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "veg-pulau-raita",
+      "category": "mains",
+      "name": "Veg Pulau and Raita",
+      "description": "Fragrant vegetable pulau served with cooling raita.",
+      "price": 6,
+      "emoji": "🍛",
+      "image": "/img/veg-pulau-raita.jpg",
+      "unit": "per box",
+      "minQty": 2,
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "chili-paneer",
+      "category": "mains",
+      "name": "Chili Paneer",
+      "description": "Paneer and peppers tossed in a hot chilli sauce.",
+      "price": 9,
+      "emoji": "🌶️",
+      "image": "/img/chili-paneer.jpg",
+      "unit": "500 g",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg",
+        "spicy"
+      ]
+    },
+    {
       "id": "papdi",
       "category": "dry",
       "name": "Papdi",
-      "description": "Crunchy fried gram-flour snack, sold by the box.",
-      "price": 6,
-      "emoji": "🥨",
+      "description": "Crunchy gram-flour snack to take home.",
+      "price": 4,
+      "emoji": "🧆",
       "image": "/img/papdi.jpg",
-      "unit": "per box",
+      "unit": "300 g box",
       "spiceLevels": [
         "Mid",
         "High",
@@ -379,23 +633,26 @@
       "id": "chakri",
       "category": "dry",
       "name": "Chakri",
-      "description": "Crunchy spiral-shaped fried snack, sold by the box.",
-      "price": 8,
-      "emoji": "🌀",
+      "description": "Crunchy spiral rice-flour snack.",
+      "price": 5,
+      "emoji": "🍥",
       "image": "/img/chakri.jpg",
-      "unit": "per box",
+      "unit": "400 g box",
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "chevado",
       "category": "dry",
-      "name": "Chevado",
-      "description": "Crunchy savoury Indian snack mix, sold by the kilo.",
-      "price": 15,
+      "name": "Poha Chavada",
+      "description": "Light, crunchy flattened-rice snack mix with nuts and raisins.",
+      "price": 14,
       "emoji": "🥜",
       "image": "/img/chevado.jpg",
       "unit": "per kg",
@@ -403,17 +660,20 @@
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
       ]
     },
     {
       "id": "gathiya",
       "category": "dry",
       "name": "Gathiya",
-      "description": "Crispy gram-flour strips, sold by the box.",
-      "price": 6,
-      "emoji": "🥢",
+      "description": "Crisp, savoury gram-flour strands.",
+      "price": 6.75,
+      "emoji": "🥨",
       "image": "/img/gathiya.jpg",
-      "unit": "per box",
+      "unit": "500 g",
       "spiceLevels": [
         "Mid",
         "High",
@@ -427,32 +687,36 @@
       "id": "chat-padadi",
       "category": "dry",
       "name": "Chat Padadi",
-      "description": "Crispy fried strips, sold by the box.",
+      "description": "Crispy, lightly spiced flat strips.",
       "price": 5,
       "emoji": "🥨",
       "image": "/img/chat-padadi.jpg",
-      "unit": "per box",
-      "spiceLevels": [
-        "Mid",
-        "High",
-        "Super High"
-      ]
-    },
-    {
-      "id": "tikhi-puri",
-      "category": "dry",
-      "name": "Tikhi Puri",
-      "description": "Crisp, spicy puris, sold by weight.",
-      "price": 4,
-      "emoji": "🫓",
-      "image": "/img/tikhi-puri.jpg",
-      "unit": "250 g",
+      "unit": "500 g box",
       "spiceLevels": [
         "Mid",
         "High",
         "Super High"
       ],
       "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "tikhi-puri",
+      "category": "dry",
+      "name": "Tikhi Puri",
+      "description": "Spicy crunchy puris for tea time.",
+      "price": 6,
+      "emoji": "🌶️",
+      "image": "/img/tikhi-puri.jpg",
+      "unit": "400 g box",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg",
         "spicy"
       ]
     },
@@ -460,8 +724,8 @@
       "id": "mathari",
       "category": "dry",
       "name": "Mathari",
-      "description": "Crisp savoury biscuits, sold by weight.",
-      "price": 8,
+      "description": "Crisp, peppery savoury biscuits.",
+      "price": 6,
       "emoji": "🍪",
       "image": "/img/mathari.jpg",
       "unit": "500 g",
@@ -469,6 +733,414 @@
         "Mid",
         "High",
         "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "masala-sing",
+      "category": "dry",
+      "name": "Masala Sing",
+      "description": "Roasted peanuts coated in spices.",
+      "price": 10,
+      "emoji": "🥜",
+      "image": "/img/masala-sing.jpg",
+      "unit": "per kg",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "sev",
+      "category": "dry",
+      "name": "Sev",
+      "description": "Fine, crispy gram-flour noodles.",
+      "price": 4,
+      "emoji": "🍜",
+      "image": "/img/sev.jpg",
+      "unit": "300 g box",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "aloo-sev",
+      "category": "dry",
+      "name": "Aloo Sev",
+      "description": "Crunchy potato sev, perfect with chai.",
+      "price": 7.5,
+      "emoji": "🍜",
+      "image": "/img/aloo-sev.jpg",
+      "unit": "500 g",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "shakarpara",
+      "category": "dry",
+      "name": "Shakarpara",
+      "description": "Crisp, lightly sweet diamond-shaped snack.",
+      "price": 6.5,
+      "emoji": "🔶",
+      "image": "/img/shakarpara.jpg",
+      "unit": "500 g box",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "banana-chips",
+      "category": "dry",
+      "name": "Banana Chips",
+      "description": "Thin, golden fried banana chips.",
+      "price": 5,
+      "emoji": "🍌",
+      "image": "/img/banana-chips.jpg",
+      "unit": "250 g box",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "chat-puri",
+      "category": "dry",
+      "name": "Chat Puri",
+      "description": "Crisp mini puris for chaat and snacking.",
+      "price": 5,
+      "emoji": "🫓",
+      "image": "/img/chat-puri.jpg",
+      "unit": "pack of 50",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "fafda",
+      "category": "dry",
+      "name": "Fafda",
+      "description": "Long, crisp gram-flour strips.",
+      "price": 10,
+      "emoji": "🫓",
+      "image": "/img/fafda.jpg",
+      "unit": "500 g pack",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "mirch-achar",
+      "category": "dry",
+      "name": "Mirch Achar",
+      "description": "Hot green-chilli pickle.",
+      "price": 4,
+      "emoji": "🌶️",
+      "image": "/img/mirch-achar.jpg",
+      "unit": "500 g box",
+      "spiceLevels": [
+        "Mid",
+        "High",
+        "Super High"
+      ],
+      "tags": [
+        "veg",
+        "spicy"
+      ]
+    },
+    {
+      "id": "dry-fruits-ladoo",
+      "category": "sweets",
+      "name": "Dry Fruits Ladoo",
+      "description": "Rich ladoo made with nuts, dates and seeds.",
+      "price": 25,
+      "emoji": "🟤",
+      "image": "/img/dry-fruits-ladoo.jpg",
+      "unit": "per kg",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "mohantal",
+      "category": "sweets",
+      "name": "Mohantal",
+      "description": "Traditional gram-flour fudge with almonds.",
+      "price": 20,
+      "emoji": "🟨",
+      "image": "/img/mohantal.jpg",
+      "unit": "per kg",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "ladoo",
+      "category": "sweets",
+      "name": "Ladoo",
+      "description": "Classic home-made ladoo.",
+      "price": 20,
+      "emoji": "🟤",
+      "image": "/img/ladoo.jpg",
+      "unit": "per kg",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "besan-laddu",
+      "category": "sweets",
+      "name": "Besan Laddu",
+      "description": "Melt-in-the-mouth gram-flour ladoo topped with cashew.",
+      "price": 8,
+      "emoji": "🟡",
+      "image": "/img/besan-laddu.jpg",
+      "unit": "500 g box",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "srikhand",
+      "category": "sweets",
+      "name": "Srikhand",
+      "description": "Creamy strained-yoghurt dessert with nuts and saffron.",
+      "price": 20,
+      "emoji": "🍨",
+      "image": "/img/srikhand.jpg",
+      "unit": "500 g box",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "khajur-pak",
+      "category": "sweets",
+      "name": "Khajur Pak",
+      "description": "Date and dry-fruit fudge.",
+      "price": 15,
+      "emoji": "🟫",
+      "image": "/img/khajur-pak.jpg",
+      "unit": "500 g box",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "moong-dal-halwa",
+      "category": "sweets",
+      "name": "Moong Dal Halwa",
+      "description": "Slow-cooked lentil halwa with ghee and nuts.",
+      "price": 13,
+      "emoji": "🍮",
+      "image": "/img/moong-dal-halwa.jpg",
+      "unit": "500 g box",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "dry-fruits-roll",
+      "category": "sweets",
+      "name": "Dry Fruits Roll",
+      "description": "Sliced roll of dates, nuts and dried fruit.",
+      "price": 12.5,
+      "emoji": "🟤",
+      "image": "/img/dry-fruits-roll.jpg",
+      "unit": "500 g box",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "coconut-ladoo",
+      "category": "sweets",
+      "name": "Coconut Ladoo",
+      "description": "Soft coconut ladoo with pistachio.",
+      "price": 12.5,
+      "emoji": "⚪",
+      "image": "/img/coconut-ladoo.jpg",
+      "unit": "500 g box",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "kesar-shrikhand",
+      "category": "sweets",
+      "name": "Kesar Shrikhand",
+      "description": "Saffron-flavoured creamy shrikhand.",
+      "price": 10,
+      "emoji": "🍨",
+      "image": "/img/kesar-shrikhand.jpg",
+      "unit": "500 g",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "american-shrikhand",
+      "category": "sweets",
+      "name": "American Shrikhand",
+      "description": "Shrikhand with dried fruits and cranberries.",
+      "price": 12,
+      "emoji": "🍨",
+      "image": "/img/american-shrikhand.jpg",
+      "unit": "500 g",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "kalakand",
+      "category": "sweets",
+      "name": "Kalakand",
+      "description": "Soft milk-based sweet with pistachio.",
+      "price": 15,
+      "emoji": "⬜",
+      "image": "/img/kalakand.jpg",
+      "unit": "500 g",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "kaju-katli",
+      "category": "sweets",
+      "name": "Kaju Katli",
+      "description": "Thin cashew fudge diamonds.",
+      "price": 10,
+      "emoji": "◻️",
+      "image": "/img/kaju-katli.jpg",
+      "unit": "250 g",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "kaju-kasata",
+      "category": "sweets",
+      "name": "Kaju Kasata",
+      "description": "Cashew sweet rolls with a colourful fruit filling.",
+      "price": 12,
+      "emoji": "🟩",
+      "image": "/img/kaju-kasata.jpg",
+      "unit": "250 g",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "satta",
+      "category": "sweets",
+      "name": "Satta",
+      "description": "Flaky sweet pastry with sugar glaze and rose petals.",
+      "price": 10,
+      "emoji": "🍪",
+      "image": "/img/satta.jpg",
+      "unit": "500 g",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "dry-fruits-chiki",
+      "category": "sweets",
+      "name": "Dry Fruits Chiki",
+      "description": "Nut brittle packed with dry fruits.",
+      "price": 7,
+      "emoji": "🟫",
+      "image": "/img/dry-fruits-chiki.jpg",
+      "unit": "per piece",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "muangfali-chiki",
+      "category": "sweets",
+      "name": "Muangfali Chiki",
+      "description": "Peanut and jaggery brittle.",
+      "price": 5,
+      "emoji": "🟫",
+      "image": "/img/muangfali-chiki.jpg",
+      "unit": "per piece",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "murmura-chiki",
+      "category": "sweets",
+      "name": "Murmura Chiki",
+      "description": "Puffed-rice jaggery brittle.",
+      "price": 4,
+      "emoji": "🟫",
+      "image": "/img/murmura-chiki.jpg",
+      "unit": "per piece",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "til-chiki",
+      "category": "sweets",
+      "name": "Til Chiki",
+      "description": "Sesame jaggery brittle.",
+      "price": 5,
+      "emoji": "🟫",
+      "image": "/img/til-chiki.jpg",
+      "unit": "per piece",
+      "tags": [
+        "veg"
+      ]
+    },
+    {
+      "id": "gajar-halwa",
+      "category": "sweets",
+      "name": "Gajar Halwa",
+      "description": "Warm carrot halwa with nuts.",
+      "price": 10,
+      "emoji": "🥕",
+      "image": "/img/gajar-halwa.jpg",
+      "unit": "500 g",
+      "tags": [
+        "veg"
       ]
     }
   ],

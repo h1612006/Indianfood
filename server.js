@@ -130,6 +130,14 @@ function buildOrder(body) {
   if (body.items.length > 40) throw new UserError("Too many items in one order.");
 
   const lines = body.items.map(priceLine);
+  // Some dishes have a minimum order (e.g. "Minimum 10 pieces"). Count every line of the same dish together.
+  const perItem = new Map();
+  for (const raw of body.items) perItem.set(raw.itemId, (perItem.get(raw.itemId) || 0) + Number(raw.qty));
+  for (const [id, total] of perItem) {
+    const item = itemsById.get(id);
+    const min = Number(item && item.minQty) || 1;
+    if (total < min) throw new UserError(`${item.name}: the minimum order is ${min}.`);
+  }
   const subtotal = round2(lines.reduce((s, l) => s + l.lineTotal, 0));
 
   const tip = round2(Math.max(0, Number(body.tip) || 0));

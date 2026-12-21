@@ -503,3 +503,4 @@ label.radio.pay:has(input:checked) { border-color: var(--red); background: #fff0
 .fav-btn.on svg { fill: currentColor; }
 @keyframes heartPop { 0% { transform: scale(.7); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .fav-btn.on { animation: none; } }
+.hero-pills a { color: inherit; text-decoration: none; }

@@ -196,6 +196,16 @@ test("delivery fee applies below the free-delivery threshold only", async () => 
   assert.deepEqual([big.subtotal, big.deliveryFee, big.total], [27.6, 0, 27.6]);
 });
 
+test("a dish with a minimum order needs at least that many, counted across all its lines", async () => {
+  const few = await placeOrder({ items: [{ itemId: "bulk-snack", qty: 4, spice: "Mid" }] });
+  assert.equal(few.res.status, 400);
+  assert.match(few.data.error, /minimum order is 10/);
+  const split = await placeOrder({ items: [{ itemId: "bulk-snack", qty: 6, spice: "Mid" }, { itemId: "bulk-snack", qty: 4, spice: "High" }] });
+  assert.equal(split.res.status, 201);
+  const ok = await placeOrder({ items: [{ itemId: "bulk-snack", qty: 10, spice: "Mid" }] });
+  assert.equal(ok.res.status, 201);
+});
+
 test("customers can track their order but never see personal details", async () => {
   const { data } = await placeOrder({ customer: { ...customer, notes: "secret note" } });
   const id = data.order.id;
